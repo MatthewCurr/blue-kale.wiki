@@ -1,10 +1,37 @@
 # Blue-Kale: Gesture-Based Accessible Music System
 
-## Project Overview
-
 ## Team Members and Roles
 
-## Equipment
+# Project Overview
+
+## Project Description
+
+## Project Block Diagram
+
+## DIKW Pyramid Abstraction
+
+## System Integration
+
+Details of full System integration
+
+## Wireless Network Communication
+
+Wireless Communication Architecture with Message protocol diagram. 
+
+### Message Protocol Diagram
+
+## Zephyr RTOS Advanced Libraries Used
+
+List advanced libraries used with clear and detailed uses in project. 
+
+## Project Deliverables
+
+### Key Performance Indicators
+
+Need to have 5 or more KPI's described in detail. 
+
+
+# Equipment
 
 The project makes use of the following equipment:
 
@@ -25,3 +52,8 @@ The project makes use of the following equipment:
 ### Digital Speaker  
 **MAX98357 Speaker Audio Platform Evaluation Expansion Board**
 - Outputs sound at varying frequencies based on received gestures
+
+# Project Progress
+
+
+
