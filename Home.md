@@ -144,14 +144,16 @@ The project makes use of the following equipment:
 # Project Progress
 
 ## 10/05 - MC
+Software/Hardware
 - Initial Base Folder Structure and base node KCONFIG. 
 - Added audio file and header file for modularisation
 - Initial Configuration and setup of I2S with board device tree overlay.
-
+Wiki
 - Added Equipment section of wiki
 - Added Advanced RTOS/Kernel section of wiki
 
 ## 11/05 - MC
+Wiki
 - Added DIKW section of wiki
 - Added Project Description
 - Added Own responsibility and involvement to Team Members section of wiki.
