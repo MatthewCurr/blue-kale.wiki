@@ -25,9 +25,47 @@ Project involvement will focus on the development and integration of the Zephyr 
 
 ## Project Description
 
+This project aims to develop an accessible gesture-controlled music system using embedded systems, wireless communication, and computer vision. The system allows users to create and control music through arm movements and hand gestures rather than relying on physical interaction with an instrument. The project is intended to improve accessibility for users with limited mobility while also exploring alternative methods of musical interaction.
+
+The system consists of wearable Zephyr-based sensor/mobile nodes containing accelerometers and gyroscopes, an ESP32-CAM module used for hand gesture recognition, and a central Zephyr base station responsible for processing incoming data and generating audio output. Motion and gesture data are transmitted wirelessly via Bluetooth Low Energy (BLE) to the base station, where sound control logic is performed in real time.
+
+Different combinations of gestures and arm orientations are used to control musical behaviour, including triggering notes, changing pitch, (adjusting volume?), and switching between instrument modes such as piano and synthesizer output. Audio is generated through an I2S digital speaker system connected to the base station.
+
 ## Project Block Diagram
 
 ## DIKW Pyramid Abstraction
+
+The project can be broken down to the layers of the DIKW (Data, Information, Knowledge, Wisdom) Pyramid as follows:
+
+### Data
+Raw sensor readings are collected from:
+- Accelerometers
+- Gyroscopes
+- Camera - Video
+
+These inputs consist of numerical motion data, orientation values, and hand positions.
+
+### Information
+The raw sensor data is processed using sensor fusion and gesture recognition algorithms (ML) to determine:
+- Arm orientation
+- Movement direction
+- Hand gestures
+
+### Knowledge
+The interpreted gestures and orientation are mapped to musical functions such as:
+- Triggering notes
+- Adjusting pitch
+- Switching instruments/modes
+
+The system understands combinations of gestures and arm movements as specific musical commands.
+
+### Wisdom
+The final system enables users with limited mobility to interact with music in a more accessible manner. By translating body movements into music, the project demonstrates how embedded systems and machine learning can improve accessibility and creative interaction.
+
+### Example Operation Scenario
+A user raises their arm while performing a pinch gesture detected by the camera. The wearable sensor node detects the arm angle, while the ESP32-CAM recognises the pinch gesture. The base station combines both inputs to trigger a piano note whose pitch depends on the arm orientation. A second gesture (swipe) can change the instrument mode to a synthesizer sound.
+
+Raw Data -> Gesture Interpretation -> Music Command -> Accessible Music System 
 
 ## System Integration
 
@@ -40,6 +78,8 @@ Wireless Communication Architecture with Message protocol diagram.
 ### Message Protocol Diagram
 
 ## Machine Learning Algorithm
+
+ESP32 Machine Learning
 
 ## Zephyr RTOS Advanced Libraries and Kernel Features
 
@@ -103,5 +143,15 @@ The project makes use of the following equipment:
 
 # Project Progress
 
+## 10/05 - MC
+- Initial Base Folder Structure and base node KCONFIG. 
+- Added audio file and header file for modularisation
+- Initial Configuration and setup of I2S with board device tree overlay.
 
+- Added Equipment section of wiki
+- Added Advanced RTOS/Kernel section of wiki
 
+## 11/05 - MC
+- Added DIKW section of wiki
+- Added Project Description
+- Added Own responsibility and involvement to Team Members section of wiki.
