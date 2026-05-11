@@ -2,6 +2,25 @@
 
 ## Team Members and Roles
 
+### Matthew Curran (46971733)
+
+#### Responsible for Zephyr Base Station:
+- Receiving Gestures and Accelerometer/Gyro data from esp32-cam and mobile zephyr boards via BLE. 
+- Processing sound 'mode' and translating Accel/Gyro data into pitch.
+- Actuating Digital Speaker, outputting note based on current mode and pitch, when correct gesture received. 
+
+#### Involvement
+
+Project involvement will focus on the development and integration of the Zephyr base station. I will contribute to the implementation of the BLE communication between the ESP32-CAM module and the 'wearable' zephyr mobile nodes, as well as the logic for interpreting gesture and motion data, i.e. "Swipe" -> Mode Change, "Pinch" -> Play Note, Accel/Gyro Angle -> Change Pitch played. My core contribution will be implementing audio output via I2S on the digital speaker, including configuration and wiring. Additionally, I will be involved in testing communication between the nodes, debugging errors and unintended behaviour, and contributing to and updating the wiki and project progress. 
+
+### Jack Boyd (47500037)
+
+
+
+### Tianyu Wang (47068434)
+
+
+
 # Project Overview
 
 ## Project Description
