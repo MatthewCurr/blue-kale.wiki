@@ -588,9 +588,9 @@ gantt
     BLE Reliability and Latency Testing :f5, after f2, 4d
 
     section Finalisation
-    Poster Creation :g2, 2026-05-20, 8d
-    Debugging and Performance Optimisation :g1, 2026-05-23, 5d
-    Final Documentation and Wiki Updates :g2, 2026-05-25, 3d
+    Poster Creation :g2, 2026-05-20, 7d
+    Debugging and Performance Optimisation :g1, 2026-05-23, 4d
+    Final Documentation and Wiki Updates :g2, 2026-05-25, 2d
     Final Project Demonstration :milestone, g4, 2026-05-27, 0d
 ```
 
