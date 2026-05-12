@@ -390,12 +390,46 @@ Zephyr message queues (`k_msgq`) and synchronization primitives such as semaphor
 
 ## Project Deliverables and Key Performance Indicators
 
-Need to have 5 or more KPI's described in detail. 
 
 ### Real-time Audio Generation
 **KPI: Audio Latency**
-To achieve efficient audio generation, the audio response latency between gesture action and sound output must be minimal. 
- 
+To achieve efficient audio generation, the audio response latency between gesture action and sound output must be minimal. A low latency is significant for maintaining usability in an interactive music system, as delays would reduce the practicality of the project. 
+
+**Success Criteria**
+- Audio latency below 200ms between gesture detection and speaker output.
+- Consistent audio response between gesture action. (i.e. doesn't skip gestures too close in time)
+
+### Reliable Wireless Communication
+**KPI: BLE Packets Sent**
+Bluetooth communication between the mobile nodes, base and ESP32/Computer must reliably transmit data. As the project makes use of multiple subsystems operating at the same time, strong communication is necessary in ensuring data is processed correctly.
+
+ **Success Criteria**
+- No major communication dropouts in a 5-minute period. (If dropouts occur, system must reconnect) 
+- Packet reception rate greater than 90%
+
+### Functional Multi-Mode Music System
+**KPI: Sound Mode Switching**
+The system should support multiple sound modes controlled via a gesture. Multiple modes increase the functionality and expressive capabilities of the music interface. 
+
+**Success Criteria**
+- Minimum of two selectable instrument modes implemented (i.e. Piano, Synth). 
+- Mode switching occurs successfully when given the dedicated gesture. 
+
+### Arm Angle Controlled Pitch
+**KPI: Measured Orientation Accuracy**
+The wearable mobile nodes should accurately estimate the arm orientation using a fusion of accelerometer and gyroscope data. Accurate orientation is important for reliable pitch and volume control, with large errors resulting in incorrect sound output.
+
+**Success Criteria**
+- Estimated arm angle remains within ± 5° of measured physical orientation during testing.
+- Data fusion remains stable during arm movement, with no large spikes.
+
+### Accurate Gesture Recognition
+**KPI: Gesture Classification Accuracy**
+The computer vision system should correctly identify the predefined hand gesture used in music control. Accurate gesture recognition is one of the core component's of the project, with poor performance leading to incorrect, unstable or no note triggering. 
+
+**Success Criteria**
+- Recognition Accuracy of at least 90% across music gestures:
+-- Pinch, Swipe, etc
 
 ## Gantt Chart
 
@@ -440,3 +474,7 @@ Wiki
 - Added DIKW section of wiki
 - Added Project Description
 - Added Own responsibility and involvement to Team Members section of wiki.
+
+## 12/05 - MC
+Wiki
+- Added 5 KPI's to wiki. 
