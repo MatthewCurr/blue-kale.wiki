@@ -44,11 +44,42 @@ Different combinations of gestures and arm orientations are used to control musi
 
 ## Project Block Diagram
 
-graph TD;
-    A[Start] --> B{Is it working?};
-    B -- Yes --> C[Great!];
-    B -- No --> D[Check code];
-    D --> B;
+```mermaid
+graph LR
+
+    subgraph Camera
+        C[ESP32<br>Camera]
+        CM[ESP32-CAM<br>Development Board]
+    end
+
+    subgraph Machine Learning / Gesture Recognition
+        PC[PC]
+    end
+
+    subgraph Wearable_Node["Wearable Accelerometer / Gyroscope"]
+        S[XIAO Sensor Node]
+    end
+
+    subgraph Base_Node["Base Processing Node"]
+        B[XIAO Base Node]
+    end
+
+    subgraph I2S Digital Speaker
+        SP[Speaker]
+    end
+
+    P[Power Supply]
+
+    P --> CM
+    P --> S
+    P --> B
+    P --> SP
+
+    C -->|Video Stream| CM -->|Video Stream| PC -->|Gesture Data| B
+
+    S -->|Motion Data| B
+    B -->|I2S Data| SP
+```
 
 ### Software Flow Charts
 #### Wearable XIAO Node Software Flow
@@ -526,6 +557,7 @@ Wiki
 ## 12/05 - MC
 Wiki
 - Added 5 KPI's to wiki. 
+- Added Block Diagram using mermaid. 
 
 ## 12/05 - TW
 Wiki
