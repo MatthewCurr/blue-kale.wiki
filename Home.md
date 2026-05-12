@@ -454,8 +454,7 @@ The wearable mobile nodes should accurately estimate the arm orientation using a
 The computer vision system should correctly identify the predefined hand gesture used in music control. Accurate gesture recognition is one of the core component's of the project, with poor performance leading to incorrect, unstable or no note triggering. 
 
 **Success Criteria**
-- Recognition Accuracy of at least 90% across music gestures:
--- Pinch, Swipe, etc
+- Recognition Accuracy of at least 90% across music gestures: Pinch, Swipe, etc
 
 ## Gantt Chart
 
@@ -515,3 +514,12 @@ Wiki
 ## 12/05 - MC
 Wiki
 - Added 5 KPI's to wiki. 
+
+## 12/05 - TW
+Wiki
+- Added Own responsibility and involvement to Team Members section of wiki.
+- Added Project Block Diagram for mobile/sensor node. 
+- Added Sensor Integration (Accel/Gyro) section.
+- Added Wireless Network Communication section, and Message Protocol Diagram.
+- Added Data Fusion Algorithm to Algorithms used. 
+
