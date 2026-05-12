@@ -11,7 +11,7 @@
 
 #### Involvement
 
-Project involvement will focus on the development and integration of the Zephyr base station. I will contribute to the implementation of the BLE communication between the ESP32-CAM module and the 'wearable' zephyr mobile nodes, as well as the logic for interpreting gesture and motion data, i.e. "Swipe" -> Mode Change, "Pinch" -> Play Note, Accel/Gyro Angle -> Change Pitch played. My core contribution will be implementing audio output via I2S on the digital speaker, including configuration and wiring. Additionally, I will be involved in testing communication between the nodes, debugging errors and unintended behaviour, and contributing to and updating the wiki and project progress. 
+Project involvement will focus on the development and integration of the Zephyr base station. I will contribute to the implementation of the BLE communication between the base node, ESP32-CAM module and 'wearable' zephyr mobile nodes, as well as the logic for interpreting gesture and motion data, i.e. "Swipe" -> Mode Change, "Pinch" -> Play Note, Accel/Gyro Angle -> Change Pitch played. My core contribution will be implementing audio output via I2S on the digital speaker, including configuration and wiring. Additionally, I will be involved in testing communication between the nodes, debugging errors and unintended behaviour, and contributing to and updating the wiki and project progress. 
 
 ### Jack Boyd (47500037)
 
@@ -27,7 +27,7 @@ Project involvement will focus on the development and integration of the Zephyr 
 
 This project aims to develop an accessible gesture-controlled music system using embedded systems, wireless communication, and computer vision. The system allows users to create and control music through arm movements and hand gestures rather than relying on physical interaction with an instrument. The project is intended to improve accessibility for users with limited mobility while also exploring alternative methods of musical interaction.
 
-The system consists of wearable Zephyr-based sensor/mobile nodes containing accelerometers and gyroscopes, an ESP32-CAM module used for hand gesture recognition, and a central Zephyr base station responsible for processing incoming data and generating audio output. Motion and gesture data are transmitted wirelessly via Bluetooth Low Energy (BLE) to the base station, where sound control logic is performed in real time.
+The system consists of wearable Zephyr-based sensor/mobile nodes containing accelerometers and gyroscopes, an ESP32-CAM module for streaming video data, a computer used for hand gesture recognition, and a central Zephyr base station responsible for processing incoming data and generating audio output. Motion and gesture data are transmitted wirelessly via Bluetooth Low Energy (BLE) to the base station, where sound control logic is performed in real time.
 
 Different combinations of gestures and arm orientations are used to control musical behaviour, including triggering notes, changing pitch, (adjusting volume?), and switching between instrument modes such as piano and synthesizer output. Audio is generated through an I2S digital speaker system connected to the base station.
 
