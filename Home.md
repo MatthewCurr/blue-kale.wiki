@@ -44,6 +44,13 @@ Different combinations of gestures and arm orientations are used to control musi
 
 ## Project Block Diagram
 
+flowchart LR
+    A[Hand Gesture] --> B[Camera Module<br>ESP32-CAM / Arducam]
+    B --> C[Camera Node<br>XIAO nRF52840 + Zephyr RTOS]
+    C --> D[Gesture Detection / Classification]
+    D --> E[BLE NUS Gesture Packet]
+    E --> F[Base Node<br>XIAO nRF52840 + Zephyr RTOS]
+    F --> G[Audio Control Logic]
 
 
 ### Software Flow Charts
