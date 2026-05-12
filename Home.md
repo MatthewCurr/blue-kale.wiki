@@ -86,67 +86,37 @@ graph LR
 ### Software Flow Charts
 #### Wearable XIAO Node Software Flow
 
-```text
-+----------------------+
-| System Start          |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Initialise Zephyr     |
-| drivers and BLE stack |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Initialise IMU sensor |
-| accel + gyro          |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Start BLE advertising |
-| or connect to base    |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Read accelerometer    |
-| and gyroscope data    |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Apply sensor fusion   |
-| to estimate angle     |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Detect motion state   |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Package data message  |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Send message via BLE  |
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Wait until next       |
-| sampling interval     |
-+----------+-----------+
-           |
-           v
-      Repeat loop
+```mermaid
+flowchart TD
+
+A(("System Start"))
+--> B["Initialise Zephyr<br>drivers and BLE stack"]
+--> C["Initialise IMU sensor<br>accel + gyro"]
+--> D["Start BLE advertising<br>or connect to base"]
+--> E[/"Read accelerometer<br>and gyroscope data"/]
+--> F["Apply sensor fusion<br>to estimate angle"]
+--> G["Detect motion state"]
+--> H["Package data message"]
+--> I["Send message via BLE"]
+--> J["Wait until next<br>sampling interval"]
+
+J --> E
 ```
 
 #### Base Node Software Flow
+```mermaid
+flowchart TD
+
+A["System Start"]
+--> B["Initialise ESP32-CAM"]
+--> C["Connect to WiFi"]
+--> D["Start camera stream server"]
+--> E["Capture video frame"]
+--> F["Transmit video stream to PC"]
+--> G["Wait for next frame"]
+
+G --> E
+```
 
 ```mermaid
 flowchart TD
@@ -648,4 +618,9 @@ Wiki
 - Added Sensor Integration (Accel/Gyro) section.
 - Added Wireless Network Communication section, and Message Protocol Diagram.
 - Added Data Fusion Algorithm to Algorithms used. 
+
+## 13/05 - MC
+Wiki
+- Added Software flowchart for camera node.
+- Updated Software flowchart for sensor node to use mermaid. 
 
