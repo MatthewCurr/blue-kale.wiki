@@ -550,7 +550,7 @@ gantt
     section Planning and Research
     Finalise Project Requirements :done, a1, 2026-05-09, 4d
     Complete Project Wiki to Milestone Level :done, a2, 2026-05-09, 4d
-    Project Milestone Due :milestone, a3, 2026-05-13, 1d
+    Project Milestone Due :milestone, a3, 2026-05-13, 0d
     Research BLE Communication Architecture :active, a4, 2026-05-11, 5d
     Research Gesture Recognition Methods :crit, a5, 2026-05-11, 5d
     Research IMU Sensor Fusion Techniques :a6, 2026-05-11, 5d
@@ -584,14 +584,14 @@ gantt
     Integrate Gesture Recognition with Base Station :f1, 2026-05-20, 3d
     Integrate Wearable Sensor Nodes with Audio System :f2, 2026-05-20, 2d
     All Systems Simultaneous Testing - Base Node Receiving Both Gesture and Motion Data. :f3, after f2, 3d
-    Internal Full System Demo :milestone, f4, after f3, 1d
+    Internal Full System Demo :milestone, f4, after f3, 0d
     BLE Reliability and Latency Testing :f5, after f2, 4d
 
     section Finalisation
     Poster Creation :g2, 2026-05-20, 8d
     Debugging and Performance Optimisation :g1, 2026-05-23, 5d
     Final Documentation and Wiki Updates :g2, 2026-05-25, 3d
-    Final Project Demonstration :milestone, g4, 2026-05-27, 1d
+    Final Project Demonstration :milestone, g4, 2026-05-27, 0d
 ```
 
 # Equipment
