@@ -549,9 +549,11 @@ gantt
 
     section Planning and Research
     Finalise Project Requirements :done, a1, 2026-05-09, 4d
-    Research BLE Communication Architecture :active, a2, 2026-05-11, 5d
-    Research Gesture Recognition Methods :crit, a3, 2026-05-11, 5d
-    Research IMU Sensor Fusion Techniques :a4, 2026-05-11, 5d
+    Complete Project Wiki to Milestone Level :done, a2, 2026-05-09, 4d
+    Project Milestone Due :milestone, a3, 2026-05-13, 1d
+    Research BLE Communication Architecture :active, a4, 2026-05-11, 5d
+    Research Gesture Recognition Methods :crit, a5, 2026-05-11, 5d
+    Research IMU Sensor Fusion Techniques :a6, 2026-05-11, 5d
 
     section Hardware and Config Setup
     Configure ESP32-CAM and PC :b2, 2026-05-13, 5d
