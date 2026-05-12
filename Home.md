@@ -18,7 +18,17 @@ Project involvement will focus on the development and integration of the Zephyr 
 
 
 ### Tianyu Wang (47068434)
+#### Responsible for Wearable XIAO Motion Sensor Node:
+- Developing the XIAO BLE nRF52840 wearable node for detecting arm orientation and motion.
+- Collecting raw accelerometer and gyroscope data using the Zephyr Sensor API.
+- Implementing sensor fusion to estimate arm angle from accelerometer and gyroscope readings.
+- Detecting motion patterns such as arm movement, shaking, raising, lowering, and stillness using accelerometer data.
+- Packaging angle and motion data into a wireless message format and transmitting it to the base station using Bluetooth Low Energy, most likely through Nordic UART Service (NUS) or a custom BLE GATT service.
+- Testing sensor accuracy, BLE transmission stability, and real-time responsiveness.
 
+#### Involvement
+
+My involvement in the project focuses on the wearable XIAO BLE nRF52840 motion sensing node. I will be responsible for integrating the accelerometer and gyroscope with Zephyr, sampling raw IMU data, and processing it to estimate the user's arm angle and motion state. Since accelerometer data alone is noisy during movement and gyroscope data can drift over time, I will implement a sensor fusion approach, such as a complementary filter, to combine both sources and produce a more stable angle estimate. I will also develop simple motion detection logic based on acceleration magnitude and direction changes. After processing, the wearable node will transmit angle, motion, and status data to the base station via BLE, most likely using NUS or a custom GATT characteristic. I will contribute to system testing, debugging BLE communication, documenting the sensor node design, and updating the wiki with implementation progress and results.
 
 
 # Project Overview
@@ -31,8 +41,69 @@ The system consists of wearable Zephyr-based sensor/mobile nodes containing acce
 
 Different combinations of gestures and arm orientations are used to control musical behaviour, including triggering notes, changing pitch, (adjusting volume?), and switching between instrument modes such as piano and synthesizer output. Audio is generated through an I2S digital speaker system connected to the base station.
 
-## Project Block Diagram
 
+## Project Block Diagram
+### Wearable XIAO Node Software Flow
+
+```text
++----------------------+
+| System Start          |
++----------+-----------+
+           |
+           v
++----------------------+
+| Initialise Zephyr     |
+| drivers and BLE stack |
++----------+-----------+
+           |
+           v
++----------------------+
+| Initialise IMU sensor |
+| accel + gyro          |
++----------+-----------+
+           |
+           v
++----------------------+
+| Start BLE advertising |
+| or connect to base    |
++----------+-----------+
+           |
+           v
++----------------------+
+| Read accelerometer    |
+| and gyroscope data    |
++----------+-----------+
+           |
+           v
++----------------------+
+| Apply sensor fusion   |
+| to estimate angle     |
++----------+-----------+
+           |
+           v
++----------------------+
+| Detect motion state   |
++----------+-----------+
+           |
+           v
++----------------------+
+| Package data message  |
++----------+-----------+
+           |
+           v
++----------------------+
+| Send message via BLE  |
++----------+-----------+
+           |
+           v
++----------------------+
+| Wait until next       |
+| sampling interval     |
++----------+-----------+
+           |
+           v
+      Repeat loop
+```
 ## DIKW Pyramid Abstraction
 
 The project can be broken down to the layers of the DIKW (Data, Information, Knowledge, Wisdom) Pyramid as follows:
@@ -71,11 +142,222 @@ Raw Data -> Gesture Interpretation -> Music Command -> Accessible Music System
 
 Details of full System integration
 
+## Sensor Integration
+
+The wearable sensor node uses the XIAO BLE nRF52840 board to collect motion and orientation data from the user's arm. The board contains an inertial measurement unit (IMU), which provides accelerometer and gyroscope readings. These readings are used to estimate the user's arm angle and detect motion events.
+
+### Accelerometer
+
+The accelerometer measures linear acceleration along the X, Y, and Z axes. In this project, accelerometer data is used for two main purposes:
+
+1. Estimating the static tilt angle of the user's arm relative to gravity.
+2. Detecting motion events such as sudden movement, shaking, raising, lowering, or stillness.
+
+When the user's arm is relatively stationary, the accelerometer can provide a reliable estimate of orientation because gravity is the dominant acceleration. However, during fast motion, the accelerometer becomes noisy because it also measures movement acceleration.
+
+### Gyroscope
+
+The gyroscope measures angular velocity around the X, Y, and Z axes. It is useful for tracking fast changes in arm angle because it responds quickly to rotation. However, gyroscope integration can accumulate drift over time. Therefore, the gyroscope cannot be used alone for long-term angle estimation.
+
+### Sensor Fusion
+
+To improve angle estimation, the project combines accelerometer and gyroscope data using a complementary filter. The gyroscope provides short-term responsiveness, while the accelerometer provides long-term correction against drift.
+
+A simplified complementary filter can be expressed as:
+
+```text
+angle_gyro = previous_angle + gyro_rate * dt
+angle_accel = atan2(accel_axis_1, accel_axis_2)
+fused_angle = alpha * angle_gyro + (1 - alpha) * angle_accel
+where
+dt = sampling time interval
+alpha = filter weighting factor, for example 0.95 to 0.98
+The fused angle is then used by the base station to control musical pitch. For example, a higher arm angle can correspond to a higher pitch, while a lower arm angle can correspond to a lower pitch.
+
+Motion Detection
+
+In addition to angle estimation, the wearable node detects motion using acceleration magnitude:
+
+accel_magnitude = sqrt(ax^2 + ay^2 + az^2)
+
+The motion state can be classified using threshold-based logic:
+
+If acceleration change is small:
+    motion_state = STILL
+If acceleration increases above a motion threshold:
+    motion_state = MOVING
+If acceleration changes rapidly over a short period:
+    motion_state = SHAKE
+If fused angle increases consistently:
+    motion_state = ARM_RAISING
+If fused angle decreases consistently:
+    motion_state = ARM_LOWERING
+
+## Wireless Network Communication
 ## Wireless Network Communication
 
-Wireless Communication Architecture with Message protocol diagram. 
+The system uses Bluetooth Low Energy (BLE) as the main communication method between the wearable XIAO sensor nodes and the Zephyr base station. Each wearable node acts as a BLE peripheral device, while the base station acts as the BLE central device. The base station receives motion and gesture-related data from multiple nodes and combines this information with gesture recognition results from the ESP32-CAM pipeline.
+
+The main wireless data transmitted from the XIAO wearable node includes:
+
+- Node ID
+- Timestamp
+- Fused arm angle
+- Raw or processed accelerometer data
+- Raw or processed gyroscope data
+- Detected motion state
+- Battery or node status if available
+
+The initial implementation is expected to use Nordic UART Service (NUS), because it provides a simple UART-like BLE communication channel. If more structured data transfer is required later, a custom BLE GATT service may be implemented.
+
+### Network Topology
+
+```text
++-----------------------+              BLE / NUS              +----------------------+
+| XIAO Wearable Node 1  |  --------------------------------->  |                      |
+| Accelerometer + Gyro  |                                  |                      |
+| Angle + Motion Data   |                                  |                      |
++-----------------------+                                  |                      |
+                                                           | Zephyr Base Station  |
++-----------------------+              BLE / NUS              |                      |
+| XIAO Wearable Node 2  |  --------------------------------->  | Receives sensor data |
+| Accelerometer + Gyro  |                                  | Generates sound      |
+| Angle + Motion Data   |                                  | Controls speaker     |
++-----------------------+                                  |                      |
+                                                           +----------+-----------+
+                                                                      |
+                                                                      | I2S
+                                                                      v
+                                                           +----------------------+
+                                                           | MAX98357 Speaker     |
+                                                           +----------------------+
+
++-----------------------+         Gesture result / BLE or Serial       |
+| ESP32-CAM / PC Vision |  --------------------------------------------+
+| Gesture Recognition   |
++-----------------------+
+```
+
+### BLE Message Format
+
+The wearable node sends a compact message containing the current motion state and angle estimate. A possible message format is:
+
+```text
+NODE_ID, TIMESTAMP_MS, ANGLE_DEG, MOTION_STATE, AX, AY, AZ, GX, GY, GZ
+```
+
+Example:
+
+```text
+1, 15230, 43.5, ARM_RAISING, 0.12, 0.85, 0.41, 1.20, -0.15, 0.08
+```
+
+The fields are defined as follows:
+
+| Field | Description |
+|---|---|
+| NODE_ID | Identifies which wearable node sent the data |
+| TIMESTAMP_MS | Local timestamp in milliseconds |
+| ANGLE_DEG | Fused arm angle calculated from accelerometer and gyroscope |
+| MOTION_STATE | Classified motion state, such as STILL, MOVING, SHAKE, ARM_RAISING, or ARM_LOWERING |
+| AX, AY, AZ | Accelerometer readings |
+| GX, GY, GZ | Gyroscope readings |
+
+For the final implementation, the data may be transmitted either as a comma-separated string for easier debugging or as a binary packet for lower bandwidth and faster processing.
 
 ### Message Protocol Diagram
+
+```text
+XIAO Wearable Node                         Zephyr Base Station
+        |                                           |
+        |--- BLE advertising ---------------------->|
+        |                                           |
+        |<-- Connection established ----------------|
+        |                                           |
+        |--- Send sensor packet ------------------->|
+        |    NODE_ID, angle, motion, accel, gyro    |
+        |                                           |
+        |--- Send updated sensor packet ----------->|
+        |    NODE_ID, angle, motion, accel, gyro    |
+        |                                           |
+        |                                           |--- Map angle to pitch
+        |                                           |--- Combine with gesture mode
+        |                                           |--- Generate audio output
+        |                                           |
+        |<-- Optional ACK / status response --------|
+        |                                           |
+```
+
+### Required Data Rate
+
+The wearable node does not need to transmit raw IMU data at a very high rate. A practical target is approximately 20 to 50 packets per second. This is fast enough for responsive musical control while keeping BLE traffic manageable. If the data rate becomes too high, the node can process sensor fusion locally and transmit only the fused angle and motion state.
+
+### Message Protocol Diagram
+
+## Algorithm Schemes Used
+
+The wearable sensor node uses two main algorithmic components: sensor fusion and motion classification.
+
+### 1. Sensor Fusion for Arm Angle Estimation
+
+The angle of the user's arm is estimated using data fusion from the accelerometer and gyroscope. The accelerometer provides a gravity-based angle estimate, while the gyroscope provides angular velocity. A complementary filter combines both readings.
+
+The algorithm is:
+
+```text
+1. Read accelerometer data ax, ay, az.
+2. Read gyroscope data gx, gy, gz.
+3. Calculate accelerometer-based angle using atan2.
+4. Integrate gyroscope angular velocity over time.
+5. Combine both estimates using a complementary filter.
+6. Output the fused angle in degrees.
+```
+
+The complementary filter is suitable for this project because it is lightweight, real-time capable, and practical for an embedded system running Zephyr RTOS.
+
+### 2. Motion Detection from Accelerometer Data
+
+Motion detection is based on acceleration magnitude and changes in fused angle. The system can detect whether the user's arm is still, moving, shaking, raising, or lowering.
+
+A simplified motion classification algorithm is:
+
+```text
+accel_magnitude = sqrt(ax^2 + ay^2 + az^2)
+delta_accel = abs(accel_magnitude - previous_accel_magnitude)
+delta_angle = fused_angle - previous_fused_angle
+
+If delta_accel < still_threshold:
+    motion_state = STILL
+
+Else if delta_accel > shake_threshold:
+    motion_state = SHAKE
+
+Else if delta_angle > angle_change_threshold:
+    motion_state = ARM_RAISING
+
+Else if delta_angle < -angle_change_threshold:
+    motion_state = ARM_LOWERING
+
+Else:
+    motion_state = MOVING
+```
+
+This approach is intentionally lightweight so that it can run directly on the wearable XIAO node without requiring external processing.
+
+### 3. Mapping Angle and Motion to Music Control
+
+The base station uses the received angle and motion state to control sound generation. For example:
+
+| Sensor Output | Music Function |
+|---|---|
+| Low arm angle | Lower pitch |
+| High arm angle | Higher pitch |
+| Pinch gesture + valid angle | Play note |
+| Swipe gesture | Change instrument mode |
+| Shake motion | Optional effect or mode change |
+| Still state | Hold or stop note depending on gesture state |
+
+This creates a direct relationship between user movement and musical output.
 
 ## Machine Learning Algorithm
 
