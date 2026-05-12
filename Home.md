@@ -44,6 +44,11 @@ Different combinations of gestures and arm orientations are used to control musi
 
 ## Project Block Diagram
 
+graph TD;
+    A[Start] --> B{Is it working?};
+    B -- Yes --> C[Great!];
+    B -- No --> D[Check code];
+    D --> B;
 
 ### Software Flow Charts
 #### Wearable XIAO Node Software Flow
