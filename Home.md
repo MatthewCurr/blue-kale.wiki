@@ -146,6 +146,43 @@ graph LR
 
 #### Base Node Software Flow
 
+```mermaid
+flowchart TD
+
+    A((Start))
+
+    B[/Receive Gesture Data<br>from PC/]
+    C[/Receive Motion Data<br>from Sensor Node/]
+
+    D[Buffer Incoming Data]
+
+    E[Process Data and<br>Determine Gesture]
+
+    F{Gesture detected?}
+
+    G[Map to Music Command<br>Note / Pitch / Mode]
+
+    H[Generate Audio Data]
+
+    I[/Output via I2S<br>to Speaker/]
+
+    J[Wait for next packet]
+
+    A --> B
+    B --> C
+
+    C --> D
+
+    D --> E
+    E --> F
+
+    F -- Yes --> G --> H --> I --> J
+    F -- No --> J
+
+    J --> B
+    J --> C
+```
+
 #### Camera Node Software Flow
 
 ## DIKW Pyramid Abstraction
