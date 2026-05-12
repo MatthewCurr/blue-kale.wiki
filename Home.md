@@ -539,28 +539,57 @@ The computer vision system should correctly identify the predefined hand gesture
 - Recognition Accuracy of at least 90% across music gestures: Pinch, Swipe, etc
 
 ## Gantt Chart
-
+The project timeline has been expressed as a Gantt chart below.
 
 ```mermaid
 gantt
-    title Project Timeline: Aug 2025 - Jan 2026
-    dateFormat  YYYY-MM-DD
-    axisFormat  %b %d
+    title Blue-Kale Project Timeline
+    dateFormat YYYY-MM-DD
+    axisFormat %d-%m
 
-    section Phase 1
-    Phase 1           :a1, 2025-08-01, 42d
+    section Planning and Research
+    Finalise Project Requirements :done, a1, 2026-05-09, 4d
+    Research BLE Communication Architecture :active, a2, 2026-05-11, 5d
+    Research Gesture Recognition Methods :crit, a3, 2026-05-11, 5d
+    Research IMU Sensor Fusion Techniques :a4, 2026-05-11, 5d
 
-    section Phase 2
-    Phase 2           :a2, 2025-09-07, 42d
+    section Hardware and Config Setup
+    Configure ESP32-CAM and PC :b2, 2026-05-13, 5d
+    Configure XIAO BLE Sensor Nodes :b3, 2026-05-13, 5d
+    Configure I2S Audio Output on Base Node :active, b4, 2026-05-10, 5d
 
-    section Phase 3
-    Phase 3           :a3, 2025-10-13, 42d
+    section Matthew Curran
+    Implement BLE Communication Between XIAO boards :c1, 2026-05-13, 5d
+    Implement BLE Communication between Base node and PC :c2, 2026-05-13, 7d
+    Implement Instrument Mode Switching Logic :c3, 2026-05-15, 3d
+    Implement Audio Note Generation :c4, 2026-05-10, 5d
+    Integrate BLE Communication with Audio Note Generation :c5, after c4, 4d
+    Audio Latency and Stability Testing :c6, after c5, 4d
 
-    section Phase 4
-    Phase 4           :a4, 2025-11-18, 42d
+    section Jack Boyd
+    Develop Gesture Detection Pipeline :d1, 2026-05-13, 7d
+    Implement Gesture classification logic :d2, 2026-05-15, 4d
+    Gesture Recognition Accuracy Testing :d3, after d2, 3d
+    Implement sending gesture data to base node: 2026-05-16, 5d
+    
+    section Tianyu Wang
+    Implement Accelerometer and Gyroscope Sampling :e1, 2026-05-13, 5d
+    Implement Sensor Fusion and Arm Angle Detection :e2, 2026-05-14, 7d
+    Implement Sending Motion Data to Base Station :e3, 2026-05-16, 5d
+    Sensor Fusion and Pitch Stability Testing :e4, 2026-05-18, 5d
 
-    section Phase 5
-    Phase 5           :a5, 2025-12-24, 42d
+    section Full System Integration and Testing
+    Integrate Gesture Recognition with Base Station :f1, 2026-05-20, 3d
+    Integrate Wearable Sensor Nodes with Audio System :f2, 2026-05-20, 2d
+    All Systems Simultaneous Testing - Base Node Receiving Both Gesture and Motion Data. :f3, after f2, 3d
+    Internal Full System Demo :milestone, f4, after f3, 1d
+    BLE Reliability and Latency Testing :f5, after f2, 4d
+
+    section Finalisation
+    Poster Creation :g2, 2026-05-20, 8d
+    Debugging and Performance Optimisation :g1, 2026-05-23, 5d
+    Final Documentation and Wiki Updates :g2, 2026-05-25, 3d
+    Final Project Demonstration :milestone, g4, 2026-05-27, 1d
 ```
 
 # Equipment
@@ -608,6 +637,7 @@ Wiki
 - Added 5 KPI's to wiki. 
 - Added Block Diagram using mermaid. 
 - Added Software flowchart for the base node. 
+- Added Project Timeline as a Gantt Chart
 
 ## 12/05 - TW
 Wiki
