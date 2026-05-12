@@ -134,16 +134,13 @@ The system understands combinations of gestures and arm movements as specific mu
 
 ### 4. Wisdom
 The final system enables users with limited mobility to interact with music in a more accessible manner. By translating body movements into music, the project demonstrates how embedded systems and machine learning can improve accessibility and creative interaction.
+
 ---
 
 ### Example Operation Scenario
 A user raises their arm while performing a pinch gesture detected by the camera. The wearable sensor node detects the arm angle, while the ESP32-CAM recognises the pinch gesture. The base station combines both inputs to trigger a piano note whose pitch depends on the arm orientation. A second gesture (swipe) can change the instrument mode to a synthesizer sound.
 
 Raw Data -> Gesture Interpretation -> Music Command -> Accessible Music System 
-
-## System Integration
-
-Details of full System integration
 
 ## Sensor Integration
 
@@ -201,6 +198,18 @@ If fused angle increases consistently:
 If fused angle decreases consistently:
     motion_state = ARM_LOWERING
 ```
+
+### Camera 
+
+>
+
+>
+
+>
+
+>
+
+>
 
 ## Wireless Network Communication
 
@@ -300,8 +309,6 @@ XIAO Wearable Node                         Zephyr Base Station
 
 The wearable node does not need to transmit raw IMU data at a very high rate. A practical target is approximately 20 to 50 packets per second. This is fast enough for responsive musical control while keeping BLE traffic manageable. If the data rate becomes too high, the node can process sensor fusion locally and transmit only the fused angle and motion state.
 
-### Message Protocol Diagram
-
 ## Algorithm Schemes Used
 
 The wearable sensor node uses two main algorithmic components: sensor fusion and motion classification.
@@ -371,10 +378,15 @@ This creates a direct relationship between user movement and musical output.
 
 ESP32 Machine Learning
 
+>
 
+>
 
+>
 
+>
 
+>
 
 ## Zephyr RTOS Advanced Libraries and Kernel Features
 
@@ -450,11 +462,15 @@ The computer vision system should correctly identify the predefined hand gesture
 
 Project Timeline
 
+>
 
+>
 
+>
 
+>
 
-
+>
 
 # Equipment
 
