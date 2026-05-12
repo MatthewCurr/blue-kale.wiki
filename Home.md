@@ -104,11 +104,13 @@ Different combinations of gestures and arm orientations are used to control musi
            v
       Repeat loop
 ```
+
 ## DIKW Pyramid Abstraction
 
 The project can be broken down to the layers of the DIKW (Data, Information, Knowledge, Wisdom) Pyramid as follows:
 
-### Data
+---
+### 1. Data
 Raw sensor readings are collected from:
 - Accelerometers
 - Gyroscopes
@@ -116,13 +118,13 @@ Raw sensor readings are collected from:
 
 These inputs consist of numerical motion data, orientation values, and hand positions.
 
-### Information
+### 2. Information
 The raw sensor data is processed using sensor fusion and gesture recognition algorithms (ML) to determine:
 - Arm orientation
 - Movement direction
 - Hand gestures
 
-### Knowledge
+### 3. Knowledge
 The interpreted gestures and orientation are mapped to musical functions such as:
 - Triggering notes
 - Adjusting pitch
@@ -130,8 +132,9 @@ The interpreted gestures and orientation are mapped to musical functions such as
 
 The system understands combinations of gestures and arm movements as specific musical commands.
 
-### Wisdom
+### 4. Wisdom
 The final system enables users with limited mobility to interact with music in a more accessible manner. By translating body movements into music, the project demonstrates how embedded systems and machine learning can improve accessibility and creative interaction.
+---
 
 ### Example Operation Scenario
 A user raises their arm while performing a pinch gesture detected by the camera. The wearable sensor node detects the arm angle, while the ESP32-CAM recognises the pinch gesture. The base station combines both inputs to trigger a piano note whose pitch depends on the arm orientation. A second gesture (swipe) can change the instrument mode to a synthesizer sound.
@@ -172,16 +175,21 @@ fused_angle = alpha * angle_gyro + (1 - alpha) * angle_accel
 where
 dt = sampling time interval
 alpha = filter weighting factor, for example 0.95 to 0.98
+```
+
 The fused angle is then used by the base station to control musical pitch. For example, a higher arm angle can correspond to a higher pitch, while a lower arm angle can correspond to a lower pitch.
 
-Motion Detection
+### Motion Detection
 
 In addition to angle estimation, the wearable node detects motion using acceleration magnitude:
 
+```text
 accel_magnitude = sqrt(ax^2 + ay^2 + az^2)
+```
 
 The motion state can be classified using threshold-based logic:
 
+```
 If acceleration change is small:
     motion_state = STILL
 If acceleration increases above a motion threshold:
@@ -192,8 +200,8 @@ If fused angle increases consistently:
     motion_state = ARM_RAISING
 If fused angle decreases consistently:
     motion_state = ARM_LOWERING
+```
 
-## Wireless Network Communication
 ## Wireless Network Communication
 
 The system uses Bluetooth Low Energy (BLE) as the main communication method between the wearable XIAO sensor nodes and the Zephyr base station. Each wearable node acts as a BLE peripheral device, while the base station acts as the BLE central device. The base station receives motion and gesture-related data from multiple nodes and combines this information with gesture recognition results from the ESP32-CAM pipeline.
@@ -213,14 +221,14 @@ The initial implementation is expected to use Nordic UART Service (NUS), because
 ### Network Topology
 
 ```text
-+-----------------------+              BLE / NUS              +----------------------+
-| XIAO Wearable Node 1  |  --------------------------------->  |                      |
++-----------------------+              BLE / NUS           +----------------------+
+| XIAO Wearable Node 1  |  ----------------------------->  |                      |
 | Accelerometer + Gyro  |                                  |                      |
 | Angle + Motion Data   |                                  |                      |
 +-----------------------+                                  |                      |
                                                            | Zephyr Base Station  |
-+-----------------------+              BLE / NUS              |                      |
-| XIAO Wearable Node 2  |  --------------------------------->  | Receives sensor data |
++-----------------------+              BLE / NUS           |                      |
+| XIAO Wearable Node 2  |  ----------------------------->  | Receives sensor data |
 | Accelerometer + Gyro  |                                  | Generates sound      |
 | Angle + Motion Data   |                                  | Controls speaker     |
 +-----------------------+                                  |                      |
@@ -231,7 +239,7 @@ The initial implementation is expected to use Nordic UART Service (NUS), because
                                                            +----------------------+
                                                            | MAX98357 Speaker     |
                                                            +----------------------+
-
+                                                                       ^
 +-----------------------+         Gesture result / BLE or Serial       |
 | ESP32-CAM / PC Vision |  --------------------------------------------+
 | Gesture Recognition   |
@@ -363,6 +371,11 @@ This creates a direct relationship between user movement and musical output.
 
 ESP32 Machine Learning
 
+
+
+
+
+
 ## Zephyr RTOS Advanced Libraries and Kernel Features
 
 The project makes use of several advanced Zephyr RTOS libraries and kernel features:
@@ -390,6 +403,7 @@ Zephyr message queues (`k_msgq`) and synchronization primitives such as semaphor
 
 ## Project Deliverables and Key Performance Indicators
 
+This project has determined the following deliverables and associated key performance indicators:
 
 ### Real-time Audio Generation
 **KPI: Audio Latency**
@@ -433,7 +447,14 @@ The computer vision system should correctly identify the predefined hand gesture
 
 ## Gantt Chart
 
-Project Timeline. 
+
+Project Timeline
+
+
+
+
+
+
 
 # Equipment
 
