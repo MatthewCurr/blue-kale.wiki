@@ -5,8 +5,10 @@
 ### Matthew Curran (46971733)
 
 #### Responsible for Zephyr Base Station:
-- Receiving Gestures and Accelerometer/Gyro data from esp32-cam and mobile zephyr boards via BLE. 
-- Processing sound 'mode' and translating Accel/Gyro data into pitch.
+- Receiving gesture classifications from the ESP32-CAM development board (via PC) and motion/orientation data from the XIAO sensors nodes via BLE.
+- Managing BLE communication between multiple wireless nodes (PC and XIAO boards).
+- Processing gesture and translating Accel/Gyro data into pitch. 
+- Determining current instrument mode via gesture commands. 
 - Actuating Digital Speaker, outputting note based on current mode and pitch, when correct gesture received. 
 
 #### Involvement
@@ -595,6 +597,7 @@ Wiki
 Wiki
 - Added 5 KPI's to wiki. 
 - Added Block Diagram using mermaid. 
+- Added Software flowchart for the base node. 
 
 ## 12/05 - TW
 Wiki
