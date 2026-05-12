@@ -43,7 +43,11 @@ Different combinations of gestures and arm orientations are used to control musi
 
 
 ## Project Block Diagram
-### Wearable XIAO Node Software Flow
+
+
+
+### Software Flow Charts
+#### Wearable XIAO Node Software Flow
 
 ```text
 +----------------------+
@@ -104,6 +108,10 @@ Different combinations of gestures and arm orientations are used to control musi
            v
       Repeat loop
 ```
+
+#### Base Node Software Flow
+
+#### Camera Node Software Flow
 
 ## DIKW Pyramid Abstraction
 
@@ -518,7 +526,7 @@ Wiki
 ## 12/05 - TW
 Wiki
 - Added Own responsibility and involvement to Team Members section of wiki.
-- Added Project Block Diagram for mobile/sensor node. 
+- Added Software flowchart for mobile/sensor node. 
 - Added Sensor Integration (Accel/Gyro) section.
 - Added Wireless Network Communication section, and Message Protocol Diagram.
 - Added Data Fusion Algorithm to Algorithms used. 
