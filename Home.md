@@ -23,8 +23,7 @@ Project involvement will focus on the development and integration of the Zephyr 
 - Implementing sending of gesture packets from PC to XIAO base station.
 
 #### Involvement
-
-- 
+My involvment of the project includes configuring the ESP32 cam module to send video packets wirelessly using WI-FI either using its own custom network or joining a pre-configured network. I will need figure the optimal resolution so that a machine learning algorithm can accurately identify hand landmarks, but so that it also doesn't not significantly impact the frame rate causing severe input delay.  I will be creating a driver to read the video transmission and piping that into a Machine Learning algorithm (media-Pipe) to determine hand gestures, hand position. This will then be sent to a the base station (Xiao Ble) using JSON format via UART.
 
 ### Tianyu Wang (47068434)
 #### Responsible for Wearable XIAO Motion Sensor Node:
