@@ -110,7 +110,8 @@ A(("System Start"))
 J --> E
 ```
 
-#### Base Node Software Flow
+#### Camera Node Software Flow
+
 ```mermaid
 flowchart TD
 
@@ -125,7 +126,7 @@ A["System Start"]
 G --> E
 ```
 
-#### Camera Node Software Flow
+#### Base Node Software Flow
 
 ```mermaid
 flowchart TD
