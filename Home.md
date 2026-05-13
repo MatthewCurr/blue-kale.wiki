@@ -16,8 +16,15 @@
 Project involvement will focus on the development and integration of the Zephyr base station. I will contribute to the implementation of the BLE communication between the base node, ESP32-CAM module and 'wearable' zephyr mobile nodes, as well as the logic for interpreting gesture and motion data, i.e. "Swipe" -> Mode Change, "Pinch" -> Play Note, Accel/Gyro Angle -> Change Pitch played. My core contribution will be implementing audio output via I2S on the digital speaker, including configuration and wiring. Additionally, I will be involved in testing communication between the nodes, debugging errors and unintended behaviour, and contributing to and updating the wiki and project progress. 
 
 ### Jack Boyd (47500037)
+#### Responsibilities for ESP32-CAM Camera Node
+- Configuring the ESP32-CAM development board for continuous streaming.
+- Implementing wireless video transmission between the ESP32-CAM and external computer.
+- Developing computer vision and machine learning pipeline - Gesture Recognition.
+- Implementing sending of gesture packets from PC to XIAO base station.
 
+#### Involvement
 
+- 
 
 ### Tianyu Wang (47068434)
 #### Responsible for Wearable XIAO Motion Sensor Node:
@@ -118,6 +125,8 @@ A["System Start"]
 G --> E
 ```
 
+#### Camera Node Software Flow
+
 ```mermaid
 flowchart TD
 
@@ -154,8 +163,6 @@ flowchart TD
     J --> B
     J --> C
 ```
-
-#### Camera Node Software Flow
 
 ## DIKW Pyramid Abstraction
 
@@ -253,19 +260,18 @@ If fused angle decreases consistently:
 
 ### Camera 
 
->
+The project also integrates an ESP32-CAM module to provide vision-based hand gesture recognition. The camera captures a continuous video stream of the user's hand movements and transmits the frames wirelessly to an external computer. Due to the computational limitations of the ESP32 development board, the machine learning-based gesture recognition is performed on the computer rather than directly on board.
 
->
-
->
-
->
-
->
+The camera system is responsible for detecting hand gestures to control the music system, including:
+- Pinch gestures for triggering notes.
+- Swipe gestures for changing instrument modes.
+- Open and closed-hand gestures for additional controls. 
 
 ## Wireless Network Communication
 
 The system uses Bluetooth Low Energy (BLE) as the main communication method between the wearable XIAO sensor nodes and the Zephyr base station. Each wearable node acts as a BLE peripheral device, while the base station acts as the BLE central device. The base station receives motion and gesture-related data from multiple nodes and combines this information with gesture recognition results from the ESP32-CAM pipeline.
+
+The ESP32-CAM module streams video frames to an external computer over WiFi using a video stream. The external computer performs machine learning-based gesture recognition using computer vision techniques before transmitting the recognised gesture result to the Zephyr base station XIAO board via BLE. 
 
 The main wireless data transmitted from the XIAO wearable node includes:
 
@@ -277,7 +283,12 @@ The main wireless data transmitted from the XIAO wearable node includes:
 - Detected motion state
 - Battery or node status if available
 
-The initial implementation is expected to use Nordic UART Service (NUS), because it provides a simple UART-like BLE communication channel. If more structured data transfer is required later, a custom BLE GATT service may be implemented.
+Meanwhile, the main wireless data transmitted from the PC via BLE include:
+
+- Gesture ID
+- Timestamp
+
+The initial implementation for BLE communication is expected to use Nordic UART Service (NUS), because it provides a simple UART-like BLE communication channel. If more structured data transfer is required later, a custom BLE GATT service may be implemented.
 
 ### Network Topology
 
@@ -287,24 +298,27 @@ The initial implementation is expected to use Nordic UART Service (NUS), because
 | Accelerometer + Gyro  |                                  |                      |
 | Angle + Motion Data   |                                  |                      |
 +-----------------------+                                  |                      |
-                                                           | Zephyr Base Station  |
+                                                           |                      |
 +-----------------------+              BLE / NUS           |                      |
-| XIAO Wearable Node 2  |  ----------------------------->  | Receives sensor data |
-| Accelerometer + Gyro  |                                  | Generates sound      |
-| Angle + Motion Data   |                                  | Controls speaker     |
-+-----------------------+                                  |                      |
-                                                           +----------+-----------+
-                                                                      |
-                                                                      | I2S
-                                                                      v
-                                                           +----------------------+
-                                                           | MAX98357 Speaker     |
-                                                           +----------------------+
-                                                                       ^
-+-----------------------+         Gesture result / BLE or Serial       |
-| ESP32-CAM / PC Vision |  --------------------------------------------+
-| Gesture Recognition   |
-+-----------------------+
+| XIAO Wearable Node 2  |  ----------------------------->  |                      |
+| Accelerometer + Gyro  |                                  | Zephyr Base Station  |
+| Angle + Motion Data   |                                  |                      |
++-----------------------+                                  | Receives sensor data |
+                                                           | Processes gestures   |
+                                                           | Generates sound      |
++-----------------------+    BLE / NUS Gesture Data        | Controls speaker     |
+|      PC Gesture       |  ----------------------------->  |                      |
+|      Recognition      |                                  +----------+-----------+
+|                       |                                             |
++-----------+-----------+                                             | I2S
+            ^                                                         v
+            | WiFi                                         +----------------------+
+            |                                              | MAX98357 Speaker     |
++-----------------------+                                  +----------------------+
+|   ESP32-CAM Module    |
+|     Video Stream      |
++-----------+-----------+
+
 ```
 
 ### BLE Message Format
@@ -321,6 +335,18 @@ Example:
 1, 15230, 43.5, ARM_RAISING, 0.12, 0.85, 0.41, 1.20, -0.15, 0.08
 ```
 
+The gesture recognition system will transmit a simplified gesture packet such as:
+
+```text
+GESTURE_ID, TIMESTAMP_MS
+```
+
+Example:
+
+```text
+PINCH, 18342
+```
+
 The fields are defined as follows:
 
 | Field | Description |
@@ -331,10 +357,13 @@ The fields are defined as follows:
 | MOTION_STATE | Classified motion state, such as STILL, MOVING, SHAKE, ARM_RAISING, or ARM_LOWERING |
 | AX, AY, AZ | Accelerometer readings |
 | GX, GY, GZ | Gyroscope readings |
+| GESTURE_ID | Gesture recognised by the computer vision algorithm
 
 For the final implementation, the data may be transmitted either as a comma-separated string for easier debugging or as a binary packet for lower bandwidth and faster processing.
 
 ### Message Protocol Diagram
+
+#### XIAO Sensor Node
 
 ```text
 XIAO Wearable Node                         Zephyr Base Station
@@ -357,9 +386,24 @@ XIAO Wearable Node                         Zephyr Base Station
         |                                           |
 ```
 
+#### Camera Node
+```text
+ESP32-CAM                  PC Gesture Recognition           Zephyr Base Station
+     |                                  |                               |
+     |--------- Video stream ---------->|--- BLE advertising ---------->|
+     |                                  |                               |
+     |                                  |<-- Connection established ----|
+     |                                  |                               |
+     |                                  |                               |
+     |                                  |--- BLE gesture packet ------->|
+     |                                  |    PINCH / SWIPE / OPEN_HAND  |               
+```
+
 ### Required Data Rate
 
 The wearable node does not need to transmit raw IMU data at a very high rate. A practical target is approximately 20 to 50 packets per second. This is fast enough for responsive musical control while keeping BLE traffic manageable. If the data rate becomes too high, the node can process sensor fusion locally and transmit only the fused angle and motion state.
+
+The ESP32-CAM video stream requires a significantly higher data rate than the wearable nodes. Because of this, video frames are transmitted over WiFi rather than BLE. The computer vision system processes the video stream locally and only transmits lightweight gesture classification results to the Zephyr base station via BLE, reducing wireless bandwidth usage and embedded processing requirements.
 
 ## Algorithm Schemes Used
 
@@ -428,17 +472,62 @@ This creates a direct relationship between user movement and musical output.
 
 ## Machine Learning Algorithm
 
-ESP32 Machine Learning
+The project uses a computer vision and machine learning pipeline to recognise hand gestures from the ESP32-CAM video stream. Due to the limited processing capability of the ESP32-CAM module, machine learning is performed on an external computer rather than directly on the embedded device.
 
->
+The ESP32-CAM continuously streams video frames over WiFi to a computer running a gesture recognition application. The application uses MediaPipe Hands and OpenCV to detect hand landmarks and classify gestures in real time.
 
->
+### Hand Landmark Detection
 
->
+MediaPipe Hands is used to detect and track key points on the user's hand. The model identifies multiple hand landmarks including:
 
->
+- Fingertips
+- Finger joints
+- Palm reference points
+- Wrist position
 
->
+These landmarks provide a simplified representation of the hand that can be processed efficiently without requiring full image classification.
+
+The gesture recognition pipeline follows these stages:
+```text
+Video Frame
+    ->
+Hand Detection
+    ->
+Hand Landmark Extraction
+    ->
+Gesture Classification
+    ->
+BLE Gesture Transmission
+```
+
+### Gesture Classification
+
+The system classifies gestures using geometric relationships between detected hand landmarks.
+
+Examples include:
+
+#### Pinch Detection
+A pinch gesture is detected when the distance between the thumb tip and index fingertip falls below a defined threshold:
+
+```text
+distance = sqrt((x_thumb - x_index)^2 + (y_thumb - y_index)^2)
+
+If distance < pinch_threshold:
+    gesture = PINCH
+```
+
+The Pinch gesture will be used to trigger a musical note.
+
+#### Swipe Detection
+Swipe gestures are detected by tracking the movement direction of the hand over consecutive video frames. A large horizontal displacement over a short period will indicated either a:
+- Swipe Left
+- Swipe Right
+
+Swipe Gestures are used to change instrument modes.
+
+#### Additional Gestures
+
+Depending on project progress, additional hand gestures may be added for further music controls such as an open/closed hand.
 
 ## Zephyr RTOS Advanced Libraries and Kernel Features
 
@@ -623,4 +712,7 @@ Wiki
 Wiki
 - Added Software flowchart for camera node.
 - Updated Software flowchart for sensor node to use mermaid. 
+- Added Camera to Sensor Integration
+- Added Camera to Wireless Network Communication
+- Added Machine Learning Algorithm Section
 
