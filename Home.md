@@ -717,6 +717,20 @@ Wiki
 - Added Machine Learning Algorithm Section
 - Added Camera Role Responsibilities.
 
+## 13/05 - JB
+Software/Hardware
+- Implemented Wifi Camera Connection using HTTP Stream.
+- Added Camera Resolution Configurations.
+- Established OpenCV video stream capture. 
+
+Wiki
+- Added Own responsibility and involvement to Team Members section of wiki.
+
+## 14/05 - JB
+Software/Hardware
+- Integrated MediaPipe Hand Landmarker for real-time hand detection. 
+- Implemented 21-point hand landmark processing.
+
 ## 20/05 - MC
 Software/Hardware
 - Implemented PWM-based audio system (replacing I2S)
@@ -731,6 +745,12 @@ Software/Hardware
 - Implemented BLE Communication for Sensor Node
 - Added Debug Shell
 
+## 20/05 - JB
+Software/Hardware
+- Implemented Gesture Classification using hand landmark distances.
+- Added Pinch Detection.
+- Added Fist Detection.
+
 ## 22/05 - MC
 Software/Hardware
 - Implemented Sensor Data Receiving System 
@@ -739,7 +759,7 @@ Software/Hardware
 
 ## 25/05 - JB
 Software/Hardware
-- Add
+- Implemented Serial Communication to Base node.
 
 ## 25/05 - TW
 Software/Hardware
@@ -756,6 +776,7 @@ Software/Hardware
 ## 26/05 - JB
 Software/Hardware
 - Updated Serial Communication (Fixed Errors) 
+- Updated Serial Message to include Sound Mode. 
 
 Wiki
 - Updated Project README with Documentation and Usage.
