@@ -582,13 +582,13 @@ The system should support multiple sound modes controlled via a gesture. Multipl
 - Minimum of two selectable instrument modes implemented (i.e. Piano, Synth). 
 - Mode switching occurs successfully when given the dedicated gesture. 
 
-### Arm Angle Controlled Pitch
-**KPI: Measured Orientation Accuracy**
-The wearable mobile nodes should accurately estimate the arm orientation using a fusion of accelerometer and gyroscope data. Accurate orientation is important for reliable pitch and volume control, with large errors resulting in incorrect sound output.
+### Hand Height Controlled Pitch
+**KPI: Hand Height -> Pitch Mapping**
+The gesture nodes should accurately estimate the hand height in reference to the camera frame using computer vision. Accurate measurement is important for reliable pitch and volume control, with large errors resulting in incorrect sound output.
 
 **Success Criteria**
-- Estimated arm angle remains within ± 5° of measured physical orientation during testing.
-- Data fusion remains stable during arm movement, with no large spikes.
+- Hand height remains stable with minimal jitter during steady hand positions.
+- The mapped pitch increases/decreases consistently as hand height increases/decreases, with no cases where raising the hand results in a lower pitch and vice versa. 
 
 ### Accurate Gesture Recognition
 **KPI: Gesture Classification Accuracy**
