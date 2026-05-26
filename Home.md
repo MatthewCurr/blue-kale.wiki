@@ -717,3 +717,50 @@ Wiki
 - Added Machine Learning Algorithm Section
 - Added Camera Role Responsibilities.
 
+## 20/05 - MC
+Software/Hardware
+- Implemented PWM-based audio system (replacing I2S)
+- Added Initial Audio Playback and Note generation.
+- Added Stop Note and Non-blocking audio playback. 
+- Updated Board Overlay for PWM speaker. 
+
+## 20/05 - TW
+Software/Hardware
+- Implemented IMU Sensor Integration
+- Added Gyroscope and Motion detection
+- Implemented BLE Communication for Sensor Node
+- Added Debug Shell
+
+## 22/05 - MC
+Software/Hardware
+- Implemented Sensor Data Receiving System 
+- Initial Implementation of PC Receiver System
+- Added Message Structs for device communication.
+
+## 25/05 - JB
+Software/Hardware
+- Add
+
+## 25/05 - TW
+Software/Hardware
+- Converted Angle Handling to radians.
+- Added Sensor Fusion improvements.
+
+## 25/05 - MC
+Software/Hardware
+- Implemented PC Receiver System (UART)
+- Debugging (K_FOREVER -> K_NO_WAIT)
+- Added Angle to Frequency Conversion
+- Added Angle to Volume Conversion
+
+## 26/05 - JB
+Software/Hardware
+- Updated Serial Communication (Fixed Errors) 
+
+Wiki
+- Updated Project README with Documentation and Usage.
+
+## 26/05 - MC
+- Implemented USB Mass Storage Support
+- Updated Gesture and Sensor Message Struct definitions.
+
