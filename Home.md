@@ -784,4 +784,5 @@ Wiki
 ## 26/05 - MC
 - Implemented USB Mass Storage Support
 - Updated Gesture and Sensor Message Struct definitions.
+- Added Watchdog Config/Driver for Reliability and Robustness. 
 
